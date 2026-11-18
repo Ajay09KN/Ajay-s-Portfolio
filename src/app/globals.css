@@ -1,0 +1,318 @@
+@import "tailwindcss";
+
+/* `.dark` on <html> drives dark mode (set by the inline script in layout.tsx
+ * before first paint, so there is never a theme flash). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────────────────────── Design tokens ───────────────────────── */
+:root {
+  /* Brand */
+  --red: #e62429;
+  --blue: #0878d1;
+  --electric: #00a8ff;
+  --ink: #050505;
+  --midnight: #0a0a0e;
+  --gray: #b9bec7;
+
+  /* LIGHT — "a bright Marvel comic page" */
+  --bg: #ffffff;
+  --bg-soft: #f2f3f7;
+  --surface: #ffffff;
+  --surface-2: #eceef3;
+  --fg: #0a0a0e;
+  --muted: #444b5a;
+  --line: #050505;
+  --line-soft: rgba(5, 5, 5, 0.16);
+  --red-text: #c4161b; /* AA-contrast red for small text on white */
+  --blue-text: #0a64ad;
+  --glass: rgba(255, 255, 255, 0.78);
+  --halftone: rgba(5, 5, 5, 0.17);
+  --shadow-color: #050505;
+  --panel-border: 3px solid #050505;
+  --overlay: rgba(255, 255, 255, 0.72);
+  color-scheme: light;
+}
+
+.dark {
+  /* DARK — "Spider-Man on a New York night" */
+  --bg: #050505;
+  --bg-soft: #0a0a0e;
+  --surface: #0f1016;
+  --surface-2: #161721;
+  --fg: #ffffff;
+  --muted: #b9bec7;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-soft: rgba(255, 255, 255, 0.12);
+  --red-text: #ff5a5f;
+  --blue-text: #29b6ff;
+  --glass: rgba(14, 15, 22, 0.62);
+  --halftone: rgba(255, 255, 255, 0.09);
+  --shadow-color: rgba(8, 120, 209, 0.5);
+  --panel-border: 1px solid rgba(255, 255, 255, 0.13);
+  --overlay: rgba(5, 5, 5, 0.6);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-red-text: var(--red-text);
+  --color-blue-text: var(--blue-text);
+  --color-spider-red: #e62429;
+  --color-spider-blue: #0878d1;
+  --color-electric: #00a8ff;
+  --color-ink: #050505;
+  --color-midnight: #0a0a0e;
+  --color-comic-gray: #b9bec7;
+
+  --font-display: var(--font-anton), "Impact", "Haettenschweiler", sans-serif;
+  --font-comic: var(--font-bangers), "Comic Sans MS", cursive;
+  --font-sans: var(--font-barlow), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --animate-float: float-y 6s ease-in-out infinite;
+  --animate-sense: sense-pulse 2.4s ease-out infinite;
+  --animate-scroll-dot: scroll-dot 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  --animate-scan: scan 3.2s linear infinite;
+  --animate-shimmer: shimmer 3.5s linear infinite;
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes sense-pulse {
+  0% { transform: scale(0.55); opacity: 0.85; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+@keyframes scroll-dot {
+  0% { transform: translateY(0); opacity: 0; }
+  25% { opacity: 1; }
+  80% { transform: translateY(18px); opacity: 0; }
+  100% { transform: translateY(18px); opacity: 0; }
+}
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Slim themed scrollbar (Firefox + Android Chrome) */
+  scrollbar-width: thin;
+  scrollbar-color: var(--red) var(--bg-soft);
+}
+
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  min-height: 100dvh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--red);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--electric);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* WebKit / Blink scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-soft); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--red), var(--blue));
+  border: 2px solid var(--bg-soft);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #ff3b40, var(--electric)); }
+
+img, svg, video, canvas { max-width: 100%; }
+
+/* Smoothly cross-fade colours when the theme is switched */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease,
+    fill 0.45s ease,
+    stroke 0.45s ease,
+    box-shadow 0.45s ease !important;
+  transition-delay: 0s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ───────────────────────── Components ───────────────────────── */
+@layer components {
+  /* Comic panel: thick ink border + offset shadow in light mode,
+     glass-dark surface with accent glow in dark mode. */
+  .comic-panel {
+    position: relative;
+    background: var(--surface);
+    border: var(--panel-border);
+    box-shadow: 6px 6px 0 var(--shadow-color);
+  }
+  .dark .comic-panel {
+    box-shadow:
+      0 28px 60px -30px var(--shadow-color),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  .comic-panel[data-accent="red"] { --shadow-color: #e62429; }
+  .comic-panel[data-accent="blue"] { --shadow-color: #0878d1; }
+  .dark .comic-panel[data-accent="red"] { --shadow-color: rgba(230, 36, 41, 0.55); }
+  .dark .comic-panel[data-accent="blue"] { --shadow-color: rgba(8, 120, 209, 0.6); }
+
+  /* Dark mode accent edge on panels */
+  .dark .comic-panel[data-accent]::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: var(--shadow-color);
+    opacity: 0.95;
+  }
+
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid var(--line-soft);
+  }
+
+  /* Halftone dot field. Mask it to fade out for a printed-comic look. */
+  .halftone {
+    background-image: radial-gradient(var(--halftone) 1.4px, transparent 1.9px);
+    background-size: 11px 11px;
+  }
+  .halftone-fade {
+    -webkit-mask-image: linear-gradient(135deg, #000 0%, transparent 70%);
+    mask-image: linear-gradient(135deg, #000 0%, transparent 70%);
+  }
+
+  .halftone-tex {
+    background-image: url("/images/backgrounds/halftone-texture.png");
+    background-size: 520px;
+  }
+  .comic-grain {
+    background-image: url("/images/backgrounds/comic-texture.png");
+    background-size: 380px;
+    opacity: 0.35;
+  }
+  .web-tex {
+    background-image: url("/images/backgrounds/web-pattern.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .text-gradient {
+    background: linear-gradient(100deg, #e62429 0%, #ff6a6e 30%, #00a8ff 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Outlined display type (big hero title / ghost numerals) */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--fg);
+  }
+
+  /* Comic sound-effect lettering */
+  .sfx-word {
+    font-family: var(--font-comic);
+    letter-spacing: 0.05em;
+    color: #fff;
+    -webkit-text-stroke: 2px #050505;
+    paint-order: stroke fill;
+    text-shadow: 3px 3px 0 #050505;
+  }
+  .sfx-burst {
+    background: url("/images/backgrounds/comic-burst.png") center / contain no-repeat;
+    aspect-ratio: 1;
+  }
+
+  /* Slanted comic-panel clip */
+  .clip-slant {
+    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%, 0 8%);
+  }
+  .clip-slant-r {
+    clip-path: polygon(0 0, 92% 0, 100% 8%, 100% 100%, 0 100%);
+  }
+
+  /* Chapter tag: slanted red label */
+  .chapter-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.35rem 1.1rem 0.35rem 0.9rem;
+    background: var(--red);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 0.7rem) 100%, 0 100%);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  .section-pad { padding-block: clamp(5rem, 11vw, 9rem); }
+  .section-wrap { margin-inline: auto; width: 100%; max-width: 80rem; padding-inline: 1.25rem; }
+  @media (min-width: 640px) { .section-wrap { padding-inline: 2rem; } }
+  @media (min-width: 1024px) { .section-wrap { padding-inline: 2.5rem; } }
+}
+
+/* Loader fallback background when the supplied image is missing / fails */
+.loader-fallback {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(230, 36, 41, 0.42), transparent 52%),
+    radial-gradient(circle at 82% 78%, rgba(8, 120, 209, 0.5), transparent 56%),
+    linear-gradient(160deg, #0a0a0e, #050505);
+}
+
+/* No-JS: never leave the visitor staring at a loader */
+.hide-until-ready { opacity: 0; }
