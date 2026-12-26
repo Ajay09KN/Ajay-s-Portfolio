@@ -79,7 +79,8 @@ export const projects: Project[] = [
     issue: "03",
     title: "Spotify Clone",
     tagline: "A music streaming interface.",
-    description: "A music streaming interface inspired by Spotify.",
+    description:
+  "A responsive music streaming web application inspired by Spotify, featuring an interactive music player, dynamic song listings, and seamless audio playback.",
     overview:
       "A music streaming interface inspired by Spotify, built with the web fundamentals: a responsive layout, a song list and working audio playback controls.",
     problem:
@@ -99,6 +100,52 @@ export const projects: Project[] = [
     links: {},
     screenshots: [],
   },
+  {
+  slug: "ajayverse",
+  issue: "04",
+  title: "AJAYVERSE – Personal Developer Portfolio",
+  tagline: "A cinematic digital space to showcase my development journey.",
+  description:
+    "A modern, interactive developer portfolio designed to showcase my skills, projects, experience, achievements and professional journey through a futuristic Spider-Man-inspired interface.",
+  overview:
+    "AJAYVERSE is a personal portfolio website featuring a cinematic user experience, animated backgrounds, interactive project showcases, responsive layouts and a contact system. It provides a central place to explore my technical skills, development projects and professional journey.",
+  problem:
+    "Traditional portfolios often lack personality, interactive experiences and an engaging way to present a developer's work and technical abilities.",
+  solution:
+    "AJAYVERSE combines modern web technologies, immersive animations and a visually engaging interface to present my projects, skills and experience while allowing visitors and recruiters to connect with me.",
+  features: [
+    "Interactive Homepage",
+    "About Me Section",
+    "Technical Skills Showcase",
+    "Project Portfolio",
+    "Experience & Education Timeline",
+    "Achievements & Certifications",
+    "Resume Download",
+    "Contact Form",
+    "Animated Particle Background",
+    "Responsive Design",
+    "Dark-Themed UI",
+    "Backend API Integration",
+  ],
+  stack: [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Motion",
+    "MongoDB",
+    "Mongoose",
+    "Resend",
+    "Vercel",
+  ],
+  cover: "/images/projects/ajayverse",
+  accent: "purple",
+  links: {
+    live: "https://ajayverse.vercel.app/",
+    github: "https://github.com/Ajay09KN/Ajay-s-Portfolio",
+  },
+  screenshots: [],
+  }
 ];
 
 export function getProject(slug: string): Project | undefined {

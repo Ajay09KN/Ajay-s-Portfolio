@@ -52,7 +52,7 @@ export interface Project {
   stack: string[];
   /** Public path WITHOUT extension, e.g. /images/projects/careerpilot */
   cover: string;
-  accent: "red" | "blue";
+  accent: "red" | "blue" | "purple";
   /** Leave undefined until you want a status badge to be shown. */
   status?: ProjectStatus;
   links: ProjectLinks;

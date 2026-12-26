@@ -55,9 +55,9 @@ export const profile = {
    *   email:    "you@example.com"
    */
   socials: {
-    github: "",
-    linkedin: "",
-    email: "",
+    github: "https://github.com/Ajay09KN",
+    linkedin: "https://www.linkedin.com/in/ajay-naroliya-43a9283b2/",
+    email: "aknaroliya@gmail.com",
   } satisfies SocialLinks,
 
   resume: {
